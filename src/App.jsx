@@ -66,13 +66,15 @@ export function App() {
       <section className="intro-section">
         <div className="profile-heading">
           <h1 className="name">Altamash Saifi</h1>
-          <p className="role">Software developer &amp; Computer Science undergraduate</p>
+          <p className="role">aktu cse &apos;28 &middot; software developer &middot; full-stack &amp; systems</p>
         </div>
 
-        <p className="bio">
-          I build full-stack web platforms, custom browser utilities, and computer vision systems.
-          Focused on clean architectures, intuitive tools, and low-latency software.
-        </p>
+        {/* Single Short Paragraph in Curto Serif Italic */}
+        <div className="bio-editorial">
+          <p>
+            Computer Science &amp; Engineering student at AKTU building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.
+          </p>
+        </div>
 
         {/* Quick Contact & Socials */}
         <div className="action-row">
