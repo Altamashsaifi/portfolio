@@ -58,7 +58,7 @@ export function App() {
       <section className="intro-section">
         <div className="profile-heading">
           <h1 className="name">Altamash Saifi</h1>
-          <p className="role">aktu cse &apos;28 &middot; software developer &middot; full-stack &amp; systems</p>
+          <p className="role">comp-sci &apos;28</p>
         </div>
 
         {/* Single Short Paragraph in Curto Serif Italic */}
@@ -138,21 +138,6 @@ export function App() {
               </div>
             </a>
           ))}
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="content-section">
-        <h2 className="section-title">Education</h2>
-        <div className="education-item">
-          <div className="edu-top">
-            <span className="edu-degree">B.Tech in Computer Science &amp; Engineering</span>
-            <span className="edu-year">2024 — 2028</span>
-          </div>
-          <p className="edu-inst">Dr. A.P.J. Abdul Kalam Technical University (AKTU)</p>
-          <p className="edu-desc">
-            Core studies in algorithms, data structures, computer systems, and full-stack development.
-          </p>
         </div>
       </section>
 

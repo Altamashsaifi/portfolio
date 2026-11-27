@@ -278,48 +278,6 @@ body::before {
   letter-spacing: 0.01em;
 }
 
-/* Education */
-.education-item {
-  padding: 18px 20px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
-}
-
-.edu-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
-}
-
-.edu-degree {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.edu-year {
-  font-size: 12px;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-}
-
-.edu-inst {
-  font-size: 13.5px;
-  color: var(--text-soft);
-  margin-bottom: 8px;
-}
-
-.edu-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
 /* Skills */
 .skills-container {
   display: flex;
