@@ -1,7 +1,5 @@
 import React from 'react';
 import ArrowUpRight from 'reicon-react/icons/ArrowUpRight';
-import Sun from 'reicon-react/icons/Sun';
-import Moon from 'reicon-react/icons/Moon';
 import Copy from 'reicon-react/icons/Copy';
 import Check from 'reicon-react/icons/Check';
 import Envelope from 'reicon-react/icons/Envelope';
@@ -12,8 +10,6 @@ import GraduationCap from 'reicon-react/icons/GraduationCap';
 
 // Official Reicon icons from reicon.dev (reicon-react)
 export const IconArrowUpRight = ArrowUpRight;
-export const IconSun = Sun;
-export const IconMoon = Moon;
 export const IconCopy = Copy;
 export const IconCheck = Check;
 export const IconMail = Envelope;
@@ -57,5 +53,23 @@ export const IconLinkedin = ({ size = 20, className = '', color = 'currentColor'
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect x="2" y="9" width="4" height="12" rx="0.5" />
     <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+export const IconX = ({ size = 20, className = '', color = 'currentColor', ...props }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={`reicon ${className}`.trim()}
+    {...props}
+  >
+    <path d="M4 4l11.733 16h4.267l-11.733-16z" />
+    <path d="M4 20l6.768-6.768m2.46-2.46l6.772-6.772" />
   </svg>
 );

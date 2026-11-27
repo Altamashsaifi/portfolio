@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   IconGithub,
   IconLinkedin,
+  IconX,
   IconMail,
-  IconArrowUpRight,
-  IconCopy,
-  IconCheck
+  IconArrowUpRight
 } from './components/Icons';
 
 const PROJECTS = [
@@ -13,25 +12,25 @@ const PROJECTS = [
     title: "UniGive",
     description: "Campus item-sharing web application enabling university students to borrow, exchange, and share hardware kits, textbooks, and equipment.",
     tags: ["Next.js", "React", "Node.js", "Tailwind CSS"],
-    link: "https://github.com/altamash-saifi"
+    link: "https://github.com/altamashsaifi"
   },
   {
     title: "AI Chat Exporter",
     description: "Google Chrome extension that exports active AI chat sessions into cleanly formatted offline HTML and Markdown files with syntax highlighting.",
     tags: ["JavaScript", "Chrome Manifest V3", "Chrome APIs"],
-    link: "https://github.com/altamash-saifi"
+    link: "https://github.com/altamashsaifi"
   },
   {
     title: "Real-Time Motion Detection",
     description: "Computer vision framework running live 60 FPS camera feeds for motion tracking, optical flow analysis, and YOLOv8 object classification.",
     tags: ["Python", "OpenCV", "YOLOv8", "NumPy"],
-    link: "https://github.com/altamash-saifi"
+    link: "https://github.com/altamashsaifi"
   },
   {
     title: "NearChat",
     description: "Real-time localized messaging system built with WebSockets for zero-latency peer communication across local networks without cloud servers.",
     tags: ["React", "WebSockets", "Node.js", "Express"],
-    link: "https://github.com/altamash-saifi"
+    link: "https://github.com/altamashsaifi"
   }
 ];
 
@@ -51,14 +50,7 @@ const SKILL_CATEGORIES = [
 ];
 
 export function App() {
-  const [copied, setCopied] = useState(false);
-  const email = "altamash.saifi.dev@gmail.com";
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const email = "altutamish786@gmail.com";
 
   return (
     <div className="layout">
@@ -76,33 +68,48 @@ export function App() {
           </p>
         </div>
 
-        {/* Quick Contact & Socials */}
-        <div className="action-row">
-          <button onClick={copyEmail} className="chip chip-action" title="Click to copy email address">
-            {copied ? <IconCheck size={14} className="text-emerald" /> : <IconCopy size={14} />}
-            <span>{copied ? "email copied!" : email}</span>
-          </button>
-
+        {/* Minimal Social Icons Row Only */}
+        <div className="social-icons-row">
           <a
-            href="https://github.com/altamash-saifi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="chip chip-link"
+            href={`mailto:${email}`}
+            className="social-icon-btn"
+            aria-label="Email altutamish786@gmail.com"
+            title="Email"
           >
-            <IconGithub size={15} />
-            <span>GitHub</span>
-            <IconArrowUpRight size={13} className="chip-arrow" />
+            <IconMail size={20} />
           </a>
 
           <a
-            href="https://linkedin.com/in/altamash-saifi"
+            href="https://github.com/altamashsaifi"
             target="_blank"
             rel="noopener noreferrer"
-            className="chip chip-link"
+            className="social-icon-btn"
+            aria-label="GitHub profile"
+            title="GitHub"
           >
-            <IconLinkedin size={15} />
-            <span>LinkedIn</span>
-            <IconArrowUpRight size={13} className="chip-arrow" />
+            <IconGithub size={20} />
+          </a>
+
+          <a
+            href="https://x.com/BAltutamish"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-icon-btn"
+            aria-label="X (Twitter) profile"
+            title="X (Twitter)"
+          >
+            <IconX size={18} />
+          </a>
+
+          <a
+            href="https://linkedin.com/in/altamashsaifi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-icon-btn"
+            aria-label="LinkedIn profile"
+            title="LinkedIn"
+          >
+            <IconLinkedin size={20} />
           </a>
         </div>
       </section>
@@ -180,11 +187,15 @@ export function App() {
               <IconMail size={15} />
               <span>Email</span>
             </a>
-            <a href="https://github.com/altamash-saifi" target="_blank" rel="noopener noreferrer" className="footer-link">
+            <a href="https://github.com/altamashsaifi" target="_blank" rel="noopener noreferrer" className="footer-link">
               <IconGithub size={15} />
               <span>GitHub</span>
             </a>
-            <a href="https://linkedin.com/in/altamash-saifi" target="_blank" rel="noopener noreferrer" className="footer-link">
+            <a href="https://x.com/BAltutamish" target="_blank" rel="noopener noreferrer" className="footer-link">
+              <IconX size={14} />
+              <span>X</span>
+            </a>
+            <a href="https://linkedin.com/in/altamashsaifi" target="_blank" rel="noopener noreferrer" className="footer-link">
               <IconLinkedin size={15} />
               <span>LinkedIn</span>
             </a>
