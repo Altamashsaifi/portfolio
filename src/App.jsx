@@ -55,7 +55,7 @@ export function App() {
 
   return (
     <div id="top" className="page-shell">
-      {/* Top Bar with Clickable Logo at Whole Left */}
+      {/* Top Bar: Logo Left, Social Icons Right */}
       <header className="top-bar">
         <a
           href="#top"
@@ -69,24 +69,7 @@ export function App() {
         >
           <LogoMark size={55} />
         </a>
-      </header>
 
-      <main className="layout">
-        {/* Hero / Intro */}
-      <section className="intro-section">
-        <div className="profile-heading">
-          <h1 className="name">Altamash Saifi</h1>
-          <p className="role">comp-sci &apos;28</p>
-        </div>
-
-        {/* Single Short Paragraph in Curto Serif Italic */}
-        <div className="bio-editorial">
-          <p>
-            Software developer building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.
-          </p>
-        </div>
-
-        {/* Minimal Social Icons Row Only */}
         <div className="social-icons-row">
           <a
             href={`mailto:${email}`}
@@ -129,6 +112,22 @@ export function App() {
           >
             <IconLinkedin size={20} />
           </a>
+        </div>
+      </header>
+
+      <main className="layout">
+        {/* Hero / Intro */}
+      <section className="intro-section">
+        <div className="profile-heading">
+          <h1 className="name">Altamash Saifi</h1>
+          <p className="role">comp-sci &apos;28</p>
+        </div>
+
+        {/* Single Short Paragraph in Curto Serif Italic */}
+        <div className="bio-editorial">
+          <p>
+            Software developer building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.
+          </p>
         </div>
       </section>
 
