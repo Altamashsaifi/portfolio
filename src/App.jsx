@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   IconGithub,
   IconLinkedin,
@@ -10,28 +10,44 @@ import {
 
 const PROJECTS = [
   {
+    id: "unigive",
     title: "UniGive",
-    description: "Campus item-sharing web application enabling university students to borrow, exchange, and share hardware kits, textbooks, and equipment.",
-    tags: ["Next.js", "React", "Node.js", "Tailwind CSS"],
-    link: "https://github.com/altamashsaifi"
+    subtitle: "Verified Campus Peer-to-Peer Redistribution System",
+    description: "Intra-university academic exchange network built for verified campus accounts to redistribute textbooks, drafting tools, lab coats, electronics, and hostel gear via free giveaways, barters, or campus pricing.",
+    highlights: [
+      "Post-owner availability controls (AVAILABLE, RESERVED, CLAIMED) alongside seeker wishlists",
+      "Direct item banner contact via WhatsApp, phone, Instagram, and institutional email",
+      "Supabase PostgreSQL with Row Level Security, Storage, and Express REST services"
+    ],
+    tags: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Express"],
+    repoUrl: "https://github.com/Altamashsaifi/UniGive",
+    liveUrl: "https://unigive-campus.vercel.app"
   },
   {
-    title: "AI Chat Exporter",
-    description: "Google Chrome extension that exports active AI chat sessions into cleanly formatted offline HTML and Markdown files with syntax highlighting.",
-    tags: ["JavaScript", "Chrome Manifest V3", "Chrome APIs"],
-    link: "https://github.com/altamashsaifi"
+    id: "auraly",
+    title: "Auraly",
+    subtitle: "Windows Taskbar Real-Time Lyrics Overlay",
+    description: "Lightweight desktop overlay for Windows 10 & 11 anchored directly onto the taskbar. Hooks into Windows System Media Transport Controls (GSMTC) via WinRT to detect active tracks from Spotify, Apple Music, browsers, and media players, displaying live synced .lrc lyrics.",
+    highlights: [
+      "System-wide media session tracking via WinRT GSMTC hooks",
+      "Real-time synchronized .lrc lyric fetching and parsing powered by LRCLIB",
+      "Transparent PyQt6 taskbar overlay with adaptive light/dark styling and minimal footprint"
+    ],
+    tags: ["Python", "PyQt6", "WinRT / winsdk", "pywin32", "LRCLIB"],
+    repoUrl: "https://github.com/Altamashsaifi/Auraly"
   },
   {
-    title: "Real-Time Motion Detection",
-    description: "Computer vision framework running live 60 FPS camera feeds for motion tracking, optical flow analysis, and YOLOv8 object classification.",
-    tags: ["Python", "OpenCV", "YOLOv8", "NumPy"],
-    link: "https://github.com/altamashsaifi"
-  },
-  {
-    title: "NearChat",
-    description: "Real-time localized messaging system built with WebSockets for zero-latency peer communication across local networks without cloud servers.",
-    tags: ["React", "WebSockets", "Node.js", "Express"],
-    link: "https://github.com/altamashsaifi"
+    id: "lingopop",
+    title: "LingoPop",
+    subtitle: "Manifest V3 Chrome Extension for Instant Translation",
+    description: "Chrome extension for instant inline text translation and English dictionary lookups on standard webpages, Chrome's native PDF reader, and protected browser pages without copy-pasting or switching tabs.",
+    highlights: [
+      "Floating inline selection badge with slide-out translation panel and dark/light themes",
+      "Context-menu translation inside native PDFs, built-in read-aloud TTS, and searchable history",
+      "Automatic English dictionary drawer with phonetics, parts of speech, and usage examples"
+    ],
+    tags: ["JavaScript", "Manifest V3", "Chrome APIs", "Google Translate API", "Free Dictionary API"],
+    repoUrl: "https://github.com/Altamashsaifi/LingoPop"
   }
 ];
 
@@ -52,6 +68,13 @@ const SKILL_CATEGORIES = [
 
 export function App() {
   const email = "altutamish786@gmail.com";
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+
+  const selectedProject = PROJECTS.find((p) => p.id === selectedProjectId) || null;
+
+  const handleProjectClick = (id) => {
+    setSelectedProjectId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <div id="top" className="page-shell">
@@ -135,27 +158,79 @@ export function App() {
       <section className="content-section">
         <h2 className="section-title">Selected Projects</h2>
         <div className="projects-grid">
-          {PROJECTS.map((project) => (
-            <a
-              key={project.title}
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-card"
-            >
-              <div className="project-header">
-                <h3 className="project-title">{project.title}</h3>
-                <IconArrowUpRight size={15} className="project-arrow" />
-              </div>
-              <p className="project-desc">{project.description}</p>
-              <div className="project-tags">
-                {project.tags.map(tag => (
-                  <span key={tag} className="tag">{tag}</span>
-                ))}
-              </div>
-            </a>
-          ))}
+          {PROJECTS.map((project) => {
+            const isActive = selectedProjectId === project.id;
+            return (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => handleProjectClick(project.id)}
+                aria-expanded={isActive}
+                className={`project-card ${isActive ? 'is-active' : ''}`}
+              >
+                <span className="project-title">{project.title}</span>
+              </button>
+            );
+          })}
         </div>
+
+        {selectedProject && (
+          <div className="project-detail-card" role="region" aria-label={`${selectedProject.title} details`}>
+            <div className="project-detail-header">
+              <div>
+                <h3 className="project-detail-title">{selectedProject.title}</h3>
+                <p className="project-detail-subtitle">{selectedProject.subtitle}</p>
+              </div>
+
+              <div className="project-detail-actions">
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link-btn"
+                  >
+                    <span>Live</span>
+                    <IconArrowUpRight size={14} />
+                  </a>
+                )}
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link-btn"
+                >
+                  <IconGithub size={14} />
+                  <span>GitHub</span>
+                  <IconArrowUpRight size={14} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProjectId(null)}
+                  className="project-close-btn"
+                  aria-label="Close project details"
+                  title="Close"
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
+
+            <p className="project-desc">{selectedProject.description}</p>
+
+            <ul className="project-highlights">
+              {selectedProject.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <div className="project-tags">
+              {selectedProject.tags.map((tag) => (
+                <span key={tag} className="tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Skills */}
@@ -184,24 +259,7 @@ export function App() {
               Open to engineering internships, technical collaborations, and interesting projects.
             </p>
           </div>
-          <div className="footer-links">
-            <a href={`mailto:${email}`} className="footer-link">
-              <IconMail size={15} />
-              <span>Email</span>
-            </a>
-            <a href="https://github.com/altamashsaifi" target="_blank" rel="noopener noreferrer" className="footer-link">
-              <IconGithub size={15} />
-              <span>GitHub</span>
-            </a>
-            <a href="https://x.com/BAltutamish" target="_blank" rel="noopener noreferrer" className="footer-link">
-              <IconX size={14} />
-              <span>X</span>
-            </a>
-            <a href="https://linkedin.com/in/altamashsaifi" target="_blank" rel="noopener noreferrer" className="footer-link">
-              <IconLinkedin size={15} />
-              <span>LinkedIn</span>
-            </a>
-          </div>
+          
         </div>
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
