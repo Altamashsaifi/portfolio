@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useLayoutEffect, useRef } from 'react';
 import {
   IconGithub,
   IconLinkedin,
@@ -7,6 +7,7 @@ import {
   IconArrowUpRight,
   LogoMark
 } from './components/Icons';
+import { AboutSection } from './components/AboutSection';
 
 const PROJECTS = [
   {
@@ -81,7 +82,11 @@ const SKILL_CATEGORIES = [
 
 export function App() {
   const email = "altutamish786@gmail.com";
+  const [view, setView] = useState('home');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const heroNameRef = useRef(null);
+  const topBarNameRef = useRef(null);
+  const nameOriginRectRef = useRef(null);
 
   const selectedProject = PROJECTS.find((p) => p.id === selectedProjectId) || null;
 
@@ -89,22 +94,80 @@ export function App() {
     setSelectedProjectId((prev) => (prev === id ? null : id));
   };
 
+  const openAbout = () => {
+    if (heroNameRef.current) {
+      nameOriginRectRef.current = heroNameRef.current.getBoundingClientRect();
+    }
+    setView('about');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  useLayoutEffect(() => {
+    const el = view === 'about' ? topBarNameRef.current : heroNameRef.current;
+    const originRect = nameOriginRectRef.current;
+    nameOriginRectRef.current = null;
+
+    if (!el || !originRect) return;
+
+    const targetRect = el.getBoundingClientRect();
+    const dx = originRect.left - targetRect.left;
+    const dy =
+      view === 'about'
+        ? Math.max(48, originRect.top - targetRect.top)
+        : Math.min(-48, originRect.top - targetRect.top);
+    const startScale =
+      view === 'about'
+        ? Math.min(1.85, Math.max(1.25, (originRect.height * 0.45) / Math.max(1, targetRect.height)))
+        : Math.max(0.32, Math.min(0.62, originRect.height / Math.max(1, targetRect.height * 0.55)));
+
+    el.style.transition = 'none';
+    el.style.transformOrigin = 'top left';
+    el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${startScale})`;
+    el.style.opacity = '0.78';
+
+    el.getBoundingClientRect();
+
+    const rafId = requestAnimationFrame(() => {
+      el.style.transition = 'transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease';
+      el.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      el.style.opacity = '1';
+    });
+
+    return () => cancelAnimationFrame(rafId);
+  }, [view]);
+
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    if (view !== 'home') {
+      if (topBarNameRef.current) {
+        nameOriginRectRef.current = topBarNameRef.current.getBoundingClientRect();
+      }
+      setView('home');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const isAbout = view === 'about';
+
   return (
     <div id="top" className="page-shell">
-      {/* Top Bar: Logo Left, Social Icons Right */}
-      <header className="top-bar">
-        <a
-          href="#top"
-          className="logo-link"
-          aria-label="Altamash Saifi — Back to top"
-          title="Altamash Saifi"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        >
-          <LogoMark size={55} />
-        </a>
+      {/* Top Bar: Logo Left (+ single-line name on About), Social Icons Right */}
+      <header className={`top-bar ${isAbout ? 'is-about' : ''}`}>
+        <div className="top-bar-left">
+          <a
+            href="#top"
+            className="logo-link"
+            aria-label="Altamash Saifi"
+            title="Altamash Saifi"
+            onClick={handleLogoClick}
+          >
+            <LogoMark size={55} />
+          </a>
+
+          {isAbout && (
+            <span ref={topBarNameRef} className="top-bar-name">Altamash Saifi</span>
+          )}
+        </div>
 
         <div className="social-icons-row">
           <a
@@ -152,132 +215,145 @@ export function App() {
       </header>
 
       <main className="layout">
-        {/* Hero / Intro */}
-      <section className="intro-section">
-        <div className="profile-heading">
-          <h1 className="name">Altamash Saifi</h1>
-          <p className="role">comp-sci &apos;28</p>
-        </div>
-
-        {/* Single Short Paragraph in Curto Serif Italic */}
-        <div className="bio-editorial">
-          <p>
-            Software developer crafting full-stack web platforms, desktop utilities, Chrome extensions, and AI-powered tools. Drawn to low-latency systems, clean architectures, and tactile interfaces that feel effortless to use.
-          </p>
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section className="content-section">
-        <h2 className="section-title">Selected Projects</h2>
-        <div className="projects-grid">
-          {PROJECTS.map((project) => {
-            const isActive = selectedProjectId === project.id;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => handleProjectClick(project.id)}
-                aria-expanded={isActive}
-                className={`project-card ${isActive ? 'is-active' : ''}`}
-              >
-                <span className="project-title">{project.title}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {selectedProject && (
-          <div className="project-detail-card" role="region" aria-label={`${selectedProject.title} details`}>
-            <div className="project-detail-header">
-              <div>
-                <h3 className="project-detail-title">{selectedProject.title}</h3>
-                <p className="project-detail-subtitle">{selectedProject.subtitle}</p>
-              </div>
-
-              <div className="project-detail-actions">
-                {selectedProject.liveUrl && (
-                  <a
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link-btn"
+        {isAbout ? (
+          <AboutSection />
+        ) : (
+          <div className="home-view">
+            {/* Hero / Intro */}
+            <section className="intro-section">
+              <div className="profile-heading">
+                <h1 ref={heroNameRef} className="name">
+                  <button
+                    type="button"
+                    onClick={openAbout}
+                    className="name-btn"
                   >
-                    <span>Live</span>
-                    <IconArrowUpRight size={14} />
-                  </a>
-                )}
-                <a
-                  href={selectedProject.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link-btn"
-                >
-                  <IconGithub size={14} />
-                  <span>GitHub</span>
-                  <IconArrowUpRight size={14} />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProjectId(null)}
-                  className="project-close-btn"
-                  aria-label="Close project details"
-                  title="Close"
-                >
-                  &times;
-                </button>
+                    Altamash Saifi
+                  </button>
+                </h1>
+                <p className="role">comp-sci &apos;28</p>
               </div>
-            </div>
 
-            <p className="project-desc">{selectedProject.description}</p>
+              {/* Single Short Paragraph in Curto Serif Italic */}
+              <div className="bio-editorial">
+                <p>
+                  Software developer crafting full-stack web platforms, desktop utilities, Chrome extensions, and AI-powered tools. Drawn to low-latency systems, clean architectures, and tactile interfaces that feel effortless to use.
+                </p>
+              </div>
+            </section>
 
-            <ul className="project-highlights">
-              {selectedProject.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            {/* Projects */}
+            <section className="content-section">
+              <h2 className="section-title">Selected Projects</h2>
+              <div className="projects-grid">
+                {PROJECTS.map((project) => {
+                  const isActive = selectedProjectId === project.id;
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={() => handleProjectClick(project.id)}
+                      aria-expanded={isActive}
+                      className={`project-card ${isActive ? 'is-active' : ''}`}
+                    >
+                      <span className="project-title">{project.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-            <div className="project-tags">
-              {selectedProject.tags.map((tag) => (
-                <span key={tag} className="tag">{tag}</span>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
+              {selectedProject && (
+                <div className="project-detail-card" role="region" aria-label={`${selectedProject.title} details`}>
+                  <div className="project-detail-header">
+                    <div>
+                      <h3 className="project-detail-title">{selectedProject.title}</h3>
+                      <p className="project-detail-subtitle">{selectedProject.subtitle}</p>
+                    </div>
 
-      {/* Skills */}
-      <section className="content-section">
-        <h2 className="section-title">Skills &amp; Technologies</h2>
-        <div className="skills-container">
-          {SKILL_CATEGORIES.map((cat) => (
-            <div key={cat.label} className="skill-row">
-              <span className="skill-label">{cat.label}</span>
-              <div className="skill-items">
-                {cat.items.map(item => (
-                  <span key={item} className="skill-pill">{item}</span>
+                    <div className="project-detail-actions">
+                      {selectedProject.liveUrl && (
+                        <a
+                          href={selectedProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link-btn"
+                        >
+                          <span>Live</span>
+                          <IconArrowUpRight size={14} />
+                        </a>
+                      )}
+                      <a
+                        href={selectedProject.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link-btn"
+                      >
+                        <IconGithub size={14} />
+                        <span>GitHub</span>
+                        <IconArrowUpRight size={14} />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProjectId(null)}
+                        className="project-close-btn"
+                        aria-label="Close project details"
+                        title="Close"
+                      >
+                        &times;
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="project-desc">{selectedProject.description}</p>
+
+                  <ul className="project-highlights">
+                    {selectedProject.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+
+                  <div className="project-tags">
+                    {selectedProject.tags.map((tag) => (
+                      <span key={tag} className="tag">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+
+            {/* Skills */}
+            <section className="content-section">
+              <h2 className="section-title">Skills &amp; Technologies</h2>
+              <div className="skills-container">
+                {SKILL_CATEGORIES.map((cat) => (
+                  <div key={cat.label} className="skill-row">
+                    <span className="skill-label">{cat.label}</span>
+                    <div className="skill-items">
+                      {cat.items.map(item => (
+                        <span key={item} className="skill-pill">{item}</span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Connect / Footer */}
-      <footer className="footer-section">
-        <div className="footer-content">
-          <div>
-            <p className="footer-lead">Let&apos;s connect</p>
-            <p className="footer-sub">
-              Open to engineering internships, technical collaborations, and interesting projects.
-            </p>
+            </section>
           </div>
-          
-        </div>
-        <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
-        </div>
-      </footer>
+        )}
+
+        {/* Connect / Footer */}
+        <footer className="footer-section">
+          <div className="footer-content">
+            <div>
+              <p className="footer-lead">Let&apos;s connect</p>
+              <p className="footer-sub">
+                Open to engineering internships, technical collaborations, and interesting projects.
+              </p>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
+          </div>
+        </footer>
       </main>
     </div>
   );
