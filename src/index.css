@@ -113,11 +113,39 @@ body::before {
 .layout {
   max-width: 680px;
   margin: 0 auto;
-  padding: clamp(48px, 9vw, 84px) 20px clamp(48px, 9vw, 84px);
+  padding: clamp(28px, 6vw, 52px) 20px clamp(48px, 9vw, 84px);
   display: flex;
   flex-direction: column;
   position: relative;
   z-index: 2;
+}
+
+/* Top Bar / Logo */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.logo-link:hover {
+  transform: translateY(-1.5px) scale(1.04);
+  opacity: 0.85;
+}
+
+.logo-link:active {
+  transform: scale(0.96);
 }
 
 /* Intro Section */

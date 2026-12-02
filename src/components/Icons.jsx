@@ -73,3 +73,74 @@ export const IconX = ({ size = 20, className = '', color = 'currentColor', ...pr
     <path d="M4 20l6.768-6.768m2.46-2.46l6.772-6.772" />
   </svg>
 );
+
+export const LogoMark = ({ size = 38, className = '', ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    fill="none"
+    viewBox="-3.093 -3.093 206.186 206.186"
+    className={className}
+    {...props}
+  >
+    <g transform="translate(100 100) scale(1.18) rotate(0) translate(-100 -100)">
+      <g clipPath="url(#cs_clip_arrow_2)">
+        <mask
+          id="cs_mask_arrow_2"
+          width="200"
+          height="200"
+          x="0"
+          y="0"
+          maskUnits="userSpaceOnUse"
+          style={{ maskType: 'alpha' }}
+        >
+          <path
+            fill="#fff"
+            fillRule="evenodd"
+            d="m100 24.78 75 150-75-53.508-75 53.509Z"
+            clipRule="evenodd"
+          />
+        </mask>
+        <g mask="url(#cs_mask_arrow_2)">
+          <path fill="#fff" d="M200 0H0v200h200z" />
+          <path fill="url(#paint0_linear_arrow_2)" fillOpacity=".55" d="M200 0H0v200h200z" />
+          <g filter="url(#filter0_f_arrow_2)">
+            <path fill="#000000" d="M140 20H60v120h80z" />
+            <path fill="#ffffff" fillOpacity=".4" d="M190 90H80v100h110z" />
+            <path fill="#050505" fillOpacity=".7" d="M120 70H20v120h100z" />
+          </g>
+        </g>
+      </g>
+      <defs>
+        <linearGradient
+          id="paint0_linear_arrow_2"
+          x1="186.5"
+          x2="37"
+          y1="37"
+          y2="186.5"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#824545" />
+          <stop offset="1" stopColor="#000000" />
+        </linearGradient>
+        <clipPath id="cs_clip_arrow_2">
+          <path fill="#000000" d="M0 0h200v200H0z" />
+        </clipPath>
+        <filter
+          id="filter0_f_arrow_2"
+          width="340"
+          height="340"
+          x="-70"
+          y="-70"
+          colorInterpolationFilters="sRGB"
+          filterUnits="userSpaceOnUse"
+        >
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
+          <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+          <feGaussianBlur result="effect1_foregroundBlur_arrow_2" stdDeviation="28" />
+        </filter>
+      </defs>
+    </g>
+  </svg>
+);

@@ -4,7 +4,8 @@ import {
   IconLinkedin,
   IconX,
   IconMail,
-  IconArrowUpRight
+  IconArrowUpRight,
+  LogoMark
 } from './components/Icons';
 
 const PROJECTS = [
@@ -53,7 +54,23 @@ export function App() {
   const email = "altutamish786@gmail.com";
 
   return (
-    <div className="layout">
+    <div id="top" className="layout">
+      {/* Top Bar with Clickable Logo */}
+      <header className="top-bar">
+        <a
+          href="#top"
+          className="logo-link"
+          aria-label="Altamash Saifi — Back to top"
+          title="Altamash Saifi"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          <LogoMark size={38} />
+        </a>
+      </header>
+
       {/* Hero / Intro */}
       <section className="intro-section">
         <div className="profile-heading">
