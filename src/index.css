@@ -261,7 +261,9 @@ body::before {
 
 .home-view .role,
 .home-view .bio-editorial,
-.home-view .content-section {
+.home-view .section-title,
+.home-view .projects-stack,
+.home-view .skills-container {
   animation: pageFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
@@ -403,39 +405,58 @@ body::before {
   margin-bottom: 16px;
 }
 
-/* Projects & Cards Styling */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+/* Projects & Horizontal Stacked Squircle Cards Layout */
+.projects-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-@media (max-width: 520px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.projects-stack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 14px 8px 16px 2px;
 }
 
 .project-card {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 18px 14px;
-  border-radius: 12px;
+  justify-content: flex-start;
+  width: 118px;
+  height: 108px;
+  padding: 14px 28px 14px 15px;
+  border-radius: 26px;
+  corner-shape: squircle;
   background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 12px rgba(44, 38, 30, 0.08), 0 1px 2px rgba(44, 38, 30, 0.04);
   color: var(--text-main);
   font-family: inherit;
   cursor: pointer;
+  text-align: left;
+  transform: translateY(var(--card-y, 0px)) rotate(var(--card-rot, 0deg));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card + .project-card {
+  margin-left: -24px;
+}
+
+.project-card:last-child {
+  padding-right: 15px;
+  justify-content: center;
   text-align: center;
-  transition: all 0.22s ease;
 }
 
 .project-card:hover {
-  border-color: var(--border-strong);
+  border-color: rgba(44, 38, 30, 0.28);
   box-shadow: var(--card-shadow-hover);
-  transform: translateY(-2px);
+  transform: translateY(calc(var(--card-y, 0px) - 8px)) rotate(0deg) scale(1.04);
+  z-index: 15 !important;
 }
 
 .project-card.is-active {
@@ -443,33 +464,78 @@ body::before {
   border-color: var(--text-main);
   color: var(--bg);
   box-shadow: var(--card-shadow-hover);
+  transform: translateY(calc(var(--card-y, 0px) - 10px)) rotate(0deg) scale(1.04);
 }
 
 .project-title {
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 600;
   color: inherit;
   letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
 .project-detail-card {
-  margin-top: 14px;
+  width: 100%;
+  min-width: 0;
   padding: 20px 22px;
-  border-radius: 12px;
+  border-radius: 20px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   box-shadow: var(--card-shadow-hover);
-  animation: detailReveal 0.2s ease-out;
+  animation: detailRevealRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes detailReveal {
+@media (min-width: 1080px) {
+  .project-detail-card {
+    position: fixed;
+    top: clamp(104px, 16vh, 160px);
+    left: calc(max(0px, (100vw - 680px) * 0.25) + 680px + 20px);
+    width: min(520px, calc(100vw - max(0px, (100vw - 680px) * 0.25) - 728px));
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    z-index: 40;
+  }
+}
+
+@keyframes detailRevealRight {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateX(-10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-stack {
+    padding: 12px 4px 14px 2px;
+  }
+
+  .project-card {
+    width: 96px;
+    height: 88px;
+    padding: 12px 20px 12px 11px;
+    border-radius: 22px;
+    transform: translateY(calc(var(--card-y, 0px) * 0.7)) rotate(var(--card-rot, 0deg));
+  }
+
+  .project-card + .project-card {
+    margin-left: -18px;
+  }
+
+  .project-card:last-child {
+    padding-right: 11px;
+  }
+
+  .project-title {
+    font-size: 12.5px;
+  }
+
+  .project-detail-card {
+    padding: 16px;
   }
 }
 

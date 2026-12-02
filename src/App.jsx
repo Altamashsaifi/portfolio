@@ -84,6 +84,16 @@ export function App() {
   const email = "altutamish786@gmail.com";
   const [view, setView] = useState('home');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [stackOffsets] = useState(() =>
+    PROJECTS.map((_, index) => {
+      const side = index % 2 === 0 ? -1 : 1;
+      const y = Number(
+        (index % 2 === 0 ? -(3 + Math.random() * 7) : 5 + Math.random() * 9).toFixed(1)
+      );
+      const rot = Number((side * (2.4 + Math.random() * 4.2)).toFixed(2));
+      return { y, rot };
+    })
+  );
   const heroNameRef = useRef(null);
   const topBarNameRef = useRef(null);
   const nameOriginRectRef = useRef(null);
@@ -244,81 +254,94 @@ export function App() {
 
             {/* Projects */}
             <section className="content-section">
-              <h2 className="section-title">Selected Projects</h2>
-              <div className="projects-grid">
-                {PROJECTS.map((project) => {
-                  const isActive = selectedProjectId === project.id;
-                  return (
-                    <button
-                      key={project.id}
-                      type="button"
-                      onClick={() => handleProjectClick(project.id)}
-                      aria-expanded={isActive}
-                      className={`project-card ${isActive ? 'is-active' : ''}`}
-                    >
-                      <span className="project-title">{project.title}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              <h2 className="section-title">Projects</h2>
+              <div className="projects-layout">
+                <div className="projects-stack">
+                  {PROJECTS.map((project, index) => {
+                    const isActive = selectedProjectId === project.id;
+                    const offset = stackOffsets[index];
+                    return (
+                      <button
+                        key={project.id}
+                        type="button"
+                        onClick={() => handleProjectClick(project.id)}
+                        aria-expanded={isActive}
+                        style={{
+                          zIndex: isActive ? 20 : index + 1,
+                          '--card-y': `${offset.y}px`,
+                          '--card-rot': `${offset.rot}deg`
+                        }}
+                        className={`project-card ${isActive ? 'is-active' : ''}`}
+                      >
+                        <span className="project-title">{project.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-              {selectedProject && (
-                <div className="project-detail-card" role="region" aria-label={`${selectedProject.title} details`}>
-                  <div className="project-detail-header">
-                    <div>
-                      <h3 className="project-detail-title">{selectedProject.title}</h3>
-                      <p className="project-detail-subtitle">{selectedProject.subtitle}</p>
-                    </div>
+                {selectedProject && (
+                  <div
+                    key={selectedProject.id}
+                    className="project-detail-card"
+                    role="region"
+                    aria-label={`${selectedProject.title} details`}
+                  >
+                    <div className="project-detail-header">
+                      <div>
+                        <h3 className="project-detail-title">{selectedProject.title}</h3>
+                        <p className="project-detail-subtitle">{selectedProject.subtitle}</p>
+                      </div>
 
-                    <div className="project-detail-actions">
-                      {selectedProject.liveUrl && (
+                      <div className="project-detail-actions">
+                        {selectedProject.liveUrl && (
+                          <a
+                            href={selectedProject.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-link-btn"
+                          >
+                            <span>Live</span>
+                            <IconArrowUpRight size={14} />
+                          </a>
+                        )}
                         <a
-                          href={selectedProject.liveUrl}
+                          href={selectedProject.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="project-link-btn"
                         >
-                          <span>Live</span>
+                          <IconGithub size={14} />
+                          <span>GitHub</span>
                           <IconArrowUpRight size={14} />
                         </a>
-                      )}
-                      <a
-                        href={selectedProject.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link-btn"
-                      >
-                        <IconGithub size={14} />
-                        <span>GitHub</span>
-                        <IconArrowUpRight size={14} />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProjectId(null)}
-                        className="project-close-btn"
-                        aria-label="Close project details"
-                        title="Close"
-                      >
-                        &times;
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProjectId(null)}
+                          className="project-close-btn"
+                          aria-label="Close project details"
+                          title="Close"
+                        >
+                          &times;
+                        </button>
+                      </div>
+                    </div>
+
+                    <p className="project-desc">{selectedProject.description}</p>
+
+                    <ul className="project-highlights">
+                      {selectedProject.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+
+                    <div className="project-tags">
+                      {selectedProject.tags.map((tag) => (
+                        <span key={tag} className="tag">{tag}</span>
+                      ))}
                     </div>
                   </div>
-
-                  <p className="project-desc">{selectedProject.description}</p>
-
-                  <ul className="project-highlights">
-                    {selectedProject.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-
-                  <div className="project-tags">
-                    {selectedProject.tags.map((tag) => (
-                      <span key={tag} className="tag">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </section>
 
             {/* Skills */}
