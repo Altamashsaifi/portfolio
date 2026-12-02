@@ -64,7 +64,7 @@ export function App() {
         {/* Single Short Paragraph in Curto Serif Italic */}
         <div className="bio-editorial">
           <p>
-            Computer Science &amp; Engineering student at AKTU building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.
+            Software developer building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.
           </p>
         </div>
 
