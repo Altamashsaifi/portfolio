@@ -3,16 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='-3.093 -3.093 206.186 206.186'><g transform='translate(100 100) scale(1.18) rotate(0) translate(-100 -100)'><path fill='%23ffffff' fill-rule='evenodd' clip-rule='evenodd' d='m100 24.78 75 150-75-53.508-75 53.509Z'/></g></svg>" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <title>Altamash Saifi — Software Developer</title>
     <meta name="title" content="Altamash Saifi — Software Developer" />
     <meta name="description" content="Software developer building full-stack web platforms, browser utilities, and computer vision systems." />
     <meta name="author" content="Altamash Saifi" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://altmsh.me/" />
 
     <!-- Open Graph / SEO -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Altamash Saifi" />
     <meta property="og:url" content="https://altmsh.me/" />
     <meta property="og:title" content="Altamash Saifi — Software Developer" />
     <meta property="og:description" content="Software developer building full-stack web platforms, browser utilities, and computer vision systems." />
@@ -30,13 +33,52 @@
     <meta name="twitter:image" content="https://altmsh.me/og-image.webp" />
     <meta name="twitter:image:alt" content="Altamash Saifi" />
 
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://altmsh.me/#person",
+            "name": "Altamash Saifi",
+            "url": "https://altmsh.me/",
+            "image": "https://altmsh.me/og-image.webp",
+            "jobTitle": "Software Developer",
+            "description": "Software developer building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.",
+            "email": "mailto:altutamish786@gmail.com",
+            "sameAs": [
+              "https://github.com/altamashsaifi",
+              "https://x.com/BAltutamish",
+              "https://linkedin.com/in/altamashsaifi"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://altmsh.me/#website",
+            "url": "https://altmsh.me/",
+            "name": "Altamash Saifi",
+            "description": "Software developer building full-stack web platforms, browser utilities, and computer vision systems.",
+            "publisher": {
+              "@id": "https://altmsh.me/#person"
+            }
+          }
+        ]
+      }
+    </script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:680px;margin:0 auto;padding:104px 20px;font-family:system-ui,-apple-system,sans-serif;background:#f8f6f0;color:#1f1d1a;">
+        <h1>Altamash Saifi</h1>
+        <p>Software developer building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
