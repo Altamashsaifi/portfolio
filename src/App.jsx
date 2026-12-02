@@ -162,7 +162,7 @@ export function App() {
         {/* Single Short Paragraph in Curto Serif Italic */}
         <div className="bio-editorial">
           <p>
-            Software developer building full-stack web platforms, browser extensions, and computer vision systems with a focus on low-latency software and minimal design.
+            Software developer crafting full-stack web platforms, desktop utilities, Chrome extensions, and AI-powered tools. Drawn to low-latency systems, clean architectures, and tactile interfaces that feel effortless to use.
           </p>
         </div>
       </section>
