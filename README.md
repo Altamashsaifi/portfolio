@@ -1,3 +1,7 @@
+<p>
+  <img src="public/logo.svg" width="56" alt="Altamash Saifi Logo" />
+</p>
+
 # Altamash Saifi — Portfolio
 
 Minimal static developer portfolio live at **[altmsh.me](https://altmsh.me)**.
@@ -27,6 +31,7 @@ Minimal static developer portfolio live at **[altmsh.me](https://altmsh.me)**.
 ├── public/
 │   ├── fonts/                 # Self-hosted Absans & Curto Serif webfonts
 │   ├── apple-touch-icon.png   # 180x180 PNG touch icon
+│   ├── logo.svg               # Brand SVG logo mark
 │   ├── og-image.webp          # Uncompressed 1024x576 Open Graph preview
 │   ├── robots.txt
 │   └── sitemap.xml
