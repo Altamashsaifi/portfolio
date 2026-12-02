@@ -1,16 +1,53 @@
-# React + Vite
+# Altamash Saifi — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Minimal static developer portfolio live at **[altmsh.me](https://altmsh.me)**.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Minimal Editorial Aesthetic**: Warm off-white paper canvas (`#f8f6f0`) with a subtle SVG grain overlay and asymmetric left-aligned layout.
+- **Custom Typography**:
+  - **Absans** (`Absans-Regular.woff2`) for the display name
+  - **Curto Serif Italic** (`CurtoSerif-Italic`) for the editorial intro
+  - **Plus Jakarta Sans** & **Geist Mono** for body text, labels, and tags
+- **Icons**: UI icons powered by [`reicon-react`](https://reicon.dev) (`reicon.dev`) alongside custom-matched SVG marks.
+- **Projects Showcase**: Horizontal project selector (`UniGive`, `Auraly`, `LingoPop`, `LuminaLab*`) that expands inline details, highlights, tech stack, and repository/live links on click.
+- **SEO & Metadata**: Open Graph & Twitter Card tags with uncompressed `og-image.webp` (`1024×576`), `apple-touch-icon.png` (`180×180`), Schema.org JSON-LD (`Person` & `WebSite`), `robots.txt`, and `sitemap.xml`.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React 19 + Vite 8
+- **Icons**: `reicon-react`
+- **Linting**: `oxlint`
+- **Styling**: Pure CSS (`src/index.css`)
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+├── index.html                 # HTML entry, SEO meta tags, JSON-LD, fallback H1
+├── public/
+│   ├── fonts/                 # Self-hosted Absans & Curto Serif webfonts
+│   ├── apple-touch-icon.png   # 180x180 PNG touch icon
+│   ├── og-image.webp          # Uncompressed 1024x576 Open Graph preview
+│   ├── robots.txt
+│   └── sitemap.xml
+└── src/
+    ├── App.jsx                # Page layout, projects data, skills, footer
+    ├── index.css              # Paper theme, typography, responsive layout
+    ├── main.jsx               # React entry point
+    └── components/
+        └── Icons.jsx          # Reicon exports, social icons, and LogoMark SVG
+```
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Scripts
+
+- `npm run dev` — Start Vite development server
+- `npm run build` — Build production bundle to `dist/`
+- `npm run lint` — Run `oxlint`
+- `npm run preview` — Preview production build locally
