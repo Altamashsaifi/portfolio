@@ -117,8 +117,10 @@ body::before {
 }
 
 .layout {
+  width: 100%;
   max-width: 680px;
-  margin: 0 auto;
+  margin-left: max(0px, calc((100% - 680px) * 0.25));
+  margin-right: auto;
   padding: clamp(20px, 4vw, 36px) 20px clamp(48px, 9vw, 84px);
   display: flex;
   flex-direction: column;
