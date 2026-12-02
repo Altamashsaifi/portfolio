@@ -7,6 +7,8 @@ import Code from 'reicon-react/icons/Code';
 import Globe from 'reicon-react/icons/Globe';
 import Link2 from 'reicon-react/icons/Link2';
 import GraduationCap from 'reicon-react/icons/GraduationCap';
+import AtSign from 'reicon-react/icons/AtSign';
+import Plus from 'reicon-react/icons/Plus';
 
 // Official Reicon icons from reicon.dev (reicon-react)
 export const IconArrowUpRight = ArrowUpRight;
@@ -17,6 +19,8 @@ export const IconCode = Code;
 export const IconGlobe = Globe;
 export const IconLink = Link2;
 export const IconGraduationCap = GraduationCap;
+export const IconAtSign = AtSign;
+export const IconPlus = Plus;
 
 // Brand icons matching Reicon's 24x24 / 1.5px stroke system
 export const IconGithub = ({ size = 20, className = '', color = 'currentColor', ...props }) => (

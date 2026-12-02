@@ -162,8 +162,18 @@ body::before {
 }
 
 .logo-link,
-.top-bar .social-icons-row {
+.top-bar .social-actions {
   pointer-events: auto;
+}
+
+.social-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-social-toggle {
+  display: none;
 }
 
 @media (max-width: 580px) {
@@ -183,10 +193,6 @@ body::before {
 
   .top-bar.is-about .top-bar-name {
     font-size: 16.5px;
-  }
-
-  .top-bar.is-about .social-icons-row {
-    gap: 12px;
   }
 }
 
@@ -388,6 +394,71 @@ body::before {
 .social-icon-btn:hover {
   color: var(--text-main);
   transform: translateY(-1.5px);
+}
+
+@media (max-width: 600px) {
+  .mobile-social-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #69645c;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.18s ease;
+  }
+
+  .mobile-social-toggle:hover,
+  .mobile-social-toggle.is-open {
+    color: var(--text-main);
+  }
+
+  .social-toggle-close {
+    transform: rotate(45deg);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .social-icons-row {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+    transform-origin: top center;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .social-icons-row.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .social-icons-row .social-icon-btn {
+    padding: 4px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.22s ease, color 0.18s ease;
+  }
+
+  .social-icons-row.is-open .social-icon-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .social-icons-row.is-open .social-icon-btn:nth-child(1) { transition-delay: 0.02s; }
+  .social-icons-row.is-open .social-icon-btn:nth-child(2) { transition-delay: 0.05s; }
+  .social-icons-row.is-open .social-icon-btn:nth-child(3) { transition-delay: 0.08s; }
+  .social-icons-row.is-open .social-icon-btn:nth-child(4) { transition-delay: 0.11s; }
 }
 
 /* Content Sections */

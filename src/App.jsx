@@ -1,10 +1,12 @@
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useState, useLayoutEffect, useEffect, useRef } from 'react';
 import {
   IconGithub,
   IconLinkedin,
   IconX,
   IconMail,
   IconArrowUpRight,
+  IconAtSign,
+  IconPlus,
   LogoMark
 } from './components/Icons';
 import { AboutSection } from './components/AboutSection';
@@ -84,6 +86,7 @@ export function App() {
   const email = "altutamish786@gmail.com";
   const [view, setView] = useState('home');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [isSocialOpen, setIsSocialOpen] = useState(false);
   const [stackOffsets] = useState(() =>
     PROJECTS.map((_, index) => {
       const side = index % 2 === 0 ? -1 : 1;
@@ -97,6 +100,18 @@ export function App() {
   const heroNameRef = useRef(null);
   const topBarNameRef = useRef(null);
   const nameOriginRectRef = useRef(null);
+  const socialMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!isSocialOpen) return;
+    const handlePointerDown = (e) => {
+      if (socialMenuRef.current && !socialMenuRef.current.contains(e.target)) {
+        setIsSocialOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [isSocialOpen]);
 
   const selectedProject = PROJECTS.find((p) => p.id === selectedProjectId) || null;
 
@@ -179,48 +194,68 @@ export function App() {
           )}
         </div>
 
-        <div className="social-icons-row">
-          <a
-            href={`mailto:${email}`}
-            className="social-icon-btn"
-            aria-label="Email altutamish786@gmail.com"
-            title="Email"
+        <div ref={socialMenuRef} className="social-actions">
+          <button
+            type="button"
+            className={`mobile-social-toggle ${isSocialOpen ? 'is-open' : ''}`}
+            onClick={() => setIsSocialOpen((prev) => !prev)}
+            aria-expanded={isSocialOpen}
+            aria-label="Toggle social links"
           >
-            <IconMail size={20} />
-          </a>
+            {isSocialOpen ? (
+              <IconPlus size={20} className="social-toggle-close" />
+            ) : (
+              <IconAtSign size={20} />
+            )}
+          </button>
 
-          <a
-            href="https://github.com/altamashsaifi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-icon-btn"
-            aria-label="GitHub profile"
-            title="GitHub"
-          >
-            <IconGithub size={20} />
-          </a>
+          <div className={`social-icons-row ${isSocialOpen ? 'is-open' : ''}`}>
+            <a
+              href={`mailto:${email}`}
+              className="social-icon-btn"
+              aria-label="Email altutamish786@gmail.com"
+              title="Email"
+              onClick={() => setIsSocialOpen(false)}
+            >
+              <IconMail size={20} />
+            </a>
 
-          <a
-            href="https://x.com/BAltutamish"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-icon-btn"
-            aria-label="X (Twitter) profile"
-            title="X (Twitter)"
-          >
-            <IconX size={18} />
-          </a>
+            <a
+              href="https://github.com/altamashsaifi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-btn"
+              aria-label="GitHub profile"
+              title="GitHub"
+              onClick={() => setIsSocialOpen(false)}
+            >
+              <IconGithub size={20} />
+            </a>
 
-          <a
-            href="https://linkedin.com/in/altamashsaifi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-icon-btn"
-            aria-label="LinkedIn profile"
-            title="LinkedIn"
-          >
-            <IconLinkedin size={20} />
-          </a>
+            <a
+              href="https://x.com/BAltutamish"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-btn"
+              aria-label="X (Twitter) profile"
+              title="X (Twitter)"
+              onClick={() => setIsSocialOpen(false)}
+            >
+              <IconX size={18} />
+            </a>
+
+            <a
+              href="https://linkedin.com/in/altamashsaifi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-btn"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+              onClick={() => setIsSocialOpen(false)}
+            >
+              <IconLinkedin size={20} />
+            </a>
+          </div>
         </div>
       </header>
 
