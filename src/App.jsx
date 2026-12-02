@@ -67,7 +67,7 @@ export function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <LogoMark size={44} />
+          <LogoMark size={55} />
         </a>
       </header>
 
