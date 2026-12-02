@@ -54,8 +54,8 @@ export function App() {
   const email = "altutamish786@gmail.com";
 
   return (
-    <div id="top" className="layout">
-      {/* Top Bar with Clickable Logo */}
+    <div id="top" className="page-shell">
+      {/* Top Bar with Clickable Logo at Whole Left */}
       <header className="top-bar">
         <a
           href="#top"
@@ -71,7 +71,8 @@ export function App() {
         </a>
       </header>
 
-      {/* Hero / Intro */}
+      <main className="layout">
+        {/* Hero / Intro */}
       <section className="intro-section">
         <div className="profile-heading">
           <h1 className="name">Altamash Saifi</h1>
@@ -207,6 +208,7 @@ export function App() {
           <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
         </div>
       </footer>
+      </main>
     </div>
   );
 }
