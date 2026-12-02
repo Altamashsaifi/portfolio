@@ -48,6 +48,19 @@ const PROJECTS = [
     ],
     tags: ["JavaScript", "Manifest V3", "Chrome APIs", "Google Translate API", "Free Dictionary API"],
     repoUrl: "https://github.com/Altamashsaifi/LingoPop"
+  },
+  {
+    id: "luminalab",
+    title: "LuminaLab*",
+    subtitle: "AI-Powered Digital Library (In Development)",
+    description: "Digital library platform where users can search, filter by category, and read text or image-based books, paired with an admin dashboard that uses Gemini AI to extract and generate book metadata from uploaded content.",
+    highlights: [
+      "Reader view with category filtering, live search, and support for text and image-based books",
+      "Admin dashboard supporting manual entry or Gemini AI metadata extraction from book snippets",
+      "Role-based user/admin session switching with local library persistence"
+    ],
+    tags: ["React", "TypeScript", "Vite", "Gemini AI"],
+    repoUrl: "https://github.com/Altamashsaifi/luminalab"
   }
 ];
 
