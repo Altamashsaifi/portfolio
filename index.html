@@ -5,6 +5,51 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='-3.093 -3.093 206.186 206.186'><g transform='translate(100 100) scale(1.18) rotate(0) translate(-100 -100)'><path fill='%23ffffff' fill-rule='evenodd' clip-rule='evenodd' d='m100 24.78 75 150-75-53.508-75 53.509Z'/></g></svg>" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Lock Initial Paint Until Fonts & Styles Are Ready -->
+    <script>
+      document.documentElement.classList.add('is-preloading');
+    </script>
+    <style id="preloader-css">
+      html.is-preloading body {
+        background-color: #f8f6f0;
+        overflow: hidden;
+      }
+      html.is-preloading #root {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #preloader-veil {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background-color: #f8f6f0;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.24s ease, visibility 0.24s ease;
+      }
+      html.is-preloading #preloader-veil {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      #root {
+        transition: opacity 0.24s ease;
+      }
+    </style>
+    <noscript>
+      <style>
+        html.is-preloading body { overflow: auto !important; }
+        html.is-preloading #root { opacity: 1 !important; visibility: visible !important; }
+        #preloader-veil { display: none !important; }
+      </style>
+    </noscript>
+
+    <!-- Preload Primary Custom Fonts -->
+    <link rel="preload" href="/fonts/Absans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/CurtoSerif-Italic[wght].woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/AvegasRoyale-Bold.woff" as="font" type="font/woff" crossorigin />
     
     <title>Altamash Saifi — Software Developer</title>
     <meta name="title" content="Altamash Saifi — Software Developer" />
@@ -74,6 +119,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <div id="preloader-veil" aria-hidden="true"></div>
     <div id="root">
       <main style="max-width:680px;margin:0 auto;padding:104px 20px;font-family:system-ui,-apple-system,sans-serif;background:#f8f6f0;color:#1f1d1a;">
         <h1>Altamash Saifi</h1>
