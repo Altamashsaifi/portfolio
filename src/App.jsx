@@ -180,7 +180,7 @@ export function App() {
       <header className={`top-bar ${isAbout ? 'is-about' : ''}`}>
         <div className="top-bar-left">
           <a
-            href="#top"
+            href="Home"
             className="logo-link"
             aria-label="Altamash Saifi"
             title="Altamash Saifi"
@@ -381,11 +381,17 @@ export function App() {
 
             {/* Skills */}
             <section className="content-section">
-              <h2 className="section-title">Skills &amp; Technologies</h2>
+              <h2 className="section-title">Skills <span className="section-amp">&amp;</span> Technologies</h2>
               <div className="skills-container">
                 {SKILL_CATEGORIES.map((cat) => (
                   <div key={cat.label} className="skill-row">
-                    <span className="skill-label">{cat.label}</span>
+                    <span className="skill-label">
+                      {cat.label.includes(' & ') ? (
+                        <>
+                          {cat.label.split(' & ')[0]} <span className="section-amp">&amp;</span> {cat.label.split(' & ')[1]}
+                        </>
+                      ) : cat.label}
+                    </span>
                     <div className="skill-items">
                       {cat.items.map(item => (
                         <span key={item} className="skill-pill">{item}</span>

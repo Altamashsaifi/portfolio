@@ -67,7 +67,7 @@ export function AboutSection() {
 
       {/* Selected Work & Builds */}
       <section className="about-block">
-        <h2 className="section-title">Selected Work &amp; Builds</h2>
+        <h2 className="section-title">Selected Work <span className="section-amp">&amp;</span> Builds</h2>
         <div className="about-work-list">
           {SELECTED_WORK.map((item) => (
             <div key={item.name} className="about-work-item">
@@ -94,11 +94,17 @@ export function AboutSection() {
 
       {/* Core Stack & Credentials */}
       <section className="about-block">
-        <h2 className="section-title">Core Stack &amp; Credentials</h2>
+        <h2 className="section-title">Core Stack <span className="section-amp">&amp;</span> Credentials</h2>
         <div className="skills-container">
           {CORE_STACK.map((group) => (
             <div key={group.label} className="skill-row">
-              <span className="skill-label">{group.label}</span>
+              <span className="skill-label">
+                {group.label.includes(' & ') ? (
+                  <>
+                    {group.label.split(' & ')[0]} <span className="section-amp">&amp;</span> {group.label.split(' & ')[1]}
+                  </>
+                ) : group.label}
+              </span>
               <div className="skill-items">
                 {group.items.map((item) => (
                   <span key={item} className="skill-pill">{item}</span>
