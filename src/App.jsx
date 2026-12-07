@@ -444,21 +444,22 @@ export function App() {
       </main>
 
       {/* Connect / Footer */}
-      <footer className="footer-shell">
-        <div className="footer-section">
-          <div className="footer-inner">
-            <p className="footer-lead">Let&apos;s connect</p>
-            <p className="footer-sub">
-              Open to engineering internships, technical collaborations, and interesting projects.
-            </p>
-            <div className="footer-bottom">
-              <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
+      <footer className={`footer-shell ${view === 'books' || view === 'movies' ? 'is-compact' : ''}`}>
+        {view !== 'books' && view !== 'movies' && (
+          <div className="footer-section">
+            <div className="footer-inner">
+              <p className="footer-lead">Let&apos;s connect</p>
+              <p className="footer-sub">
+                Open to engineering internships, technical collaborations, and interesting projects.
+              </p>
+              <div className="footer-bottom">
+                <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         <div className="presence-status" aria-label={`India, ${istTime} IST`}>
-          
           <span>IN &bull; {istTime} IST</span>
         </div>
       </footer>

@@ -58,7 +58,7 @@ export function AboutSection() {
       <section className="about-block">
         <h1 className="section-title">About</h1>
         <p className="about-lead">
-          I&rsquo;m Altamash Saifi, a 21-year-old Computer Science &amp; Engineering undergrad at MIET (Class of 2028) based in Meerut, India.
+          I&rsquo;m Altamash Saifi, I study Computer Science and spend most of my time building small tools, web platforms, and experimental software that stay out of the way.
         </p>
         <p className="about-prose">
           I build fast, purposeful software designed to remove everyday friction without getting in the user&rsquo;s way. My approach to engineering is hands-on and minimal: I prefer low-dependency architectures, keyboard-first workflows, and clean, intentional interfaces that respect attention. Whether I&rsquo;m building web platforms, desktop utilities, browser extensions, or cloud-backed tools, I focus on shipping software that feels lightweight, offline-resilient, and genuinely useful.
