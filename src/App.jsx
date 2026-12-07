@@ -436,7 +436,7 @@ export function App() {
           </div>
         </div>
 
-        <div className="presence-status" aria-label={`Meerut, India, ${istTime} IST`}>
+        <div className="presence-status" aria-label={`India, ${istTime} IST`}>
           
           <span>IN &bull; {istTime} IST</span>
         </div>
