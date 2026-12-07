@@ -11,6 +11,14 @@ import {
 } from './components/Icons';
 import { AboutSection } from './components/AboutSection';
 
+const formatISTTime = () =>
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).format(new Date());
+
 const PROJECTS = [
   {
     id: "unigive",
@@ -87,6 +95,7 @@ export function App() {
   const [view, setView] = useState('home');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [isSocialOpen, setIsSocialOpen] = useState(false);
+  const [istTime, setIstTime] = useState(formatISTTime);
   const [stackOffsets] = useState(() =>
     PROJECTS.map((_, index) => {
       const side = index % 2 === 0 ? -1 : 1;
@@ -101,6 +110,13 @@ export function App() {
   const topBarNameRef = useRef(null);
   const nameOriginRectRef = useRef(null);
   const socialMenuRef = useRef(null);
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      setIstTime(formatISTTime());
+    }, 15000);
+    return () => clearInterval(intervalId);
+  }, []);
 
   useEffect(() => {
     if (!isSocialOpen) return;
@@ -404,21 +420,27 @@ export function App() {
           </div>
         )}
 
-        {/* Connect / Footer */}
-        <footer className="footer-section">
-          <div className="footer-content">
-            <div>
-              <p className="footer-lead">Let&apos;s connect</p>
-              <p className="footer-sub">
-                Open to engineering internships, technical collaborations, and interesting projects.
-              </p>
+      </main>
+
+      {/* Connect / Footer */}
+      <footer className="footer-shell">
+        <div className="footer-section">
+          <div className="footer-inner">
+            <p className="footer-lead">Let&apos;s connect</p>
+            <p className="footer-sub">
+              Open to engineering internships, technical collaborations, and interesting projects.
+            </p>
+            <div className="footer-bottom">
+              <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
             </div>
           </div>
-          <div className="footer-bottom">
-            <span>&copy; {new Date().getFullYear()} Altamash Saifi</span>
-          </div>
-        </footer>
-      </main>
+        </div>
+
+        <div className="presence-status" aria-label={`Meerut, India, ${istTime} IST`}>
+          
+          <span>Meerut, IN &bull; {istTime} IST</span>
+        </div>
+      </footer>
     </div>
   );
 }
