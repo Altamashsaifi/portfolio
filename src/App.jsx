@@ -438,7 +438,7 @@ export function App() {
 
         <div className="presence-status" aria-label={`Meerut, India, ${istTime} IST`}>
           
-          <span>Meerut, IN &bull; {istTime} IST</span>
+          <span>IN &bull; {istTime} IST</span>
         </div>
       </footer>
     </div>

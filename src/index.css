@@ -102,8 +102,8 @@
 :root {
   /* Warm tactile off-white paper theme */
   --bg: #f8f6f0;
-  --surface: #ffffff;
-  --surface-hover: #ffffff;
+  --surface: #ededeb;
+  --surface-hover: #ededeb;
   --border: rgba(44, 38, 30, 0.08);
   --border-strong: rgba(44, 38, 30, 0.16);
   --border-subtle: rgba(44, 38, 30, 0.04);
@@ -572,14 +572,14 @@ body::before {
   border-radius: 26px;
   corner-shape: squircle;
   background: var(--surface);
-  border: 1px solid var(--border-strong);
+  border: none;
   box-shadow: 0 4px 12px rgba(44, 38, 30, 0.08), 0 1px 2px rgba(44, 38, 30, 0.04);
   color: var(--text-main);
   font-family: inherit;
   cursor: pointer;
   text-align: left;
   transform: translateY(var(--card-y, 0px)) rotate(var(--card-rot, 0deg));
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .project-card + .project-card {
@@ -593,7 +593,6 @@ body::before {
 }
 
 .project-card:hover {
-  border-color: rgba(44, 38, 30, 0.28);
   box-shadow: var(--card-shadow-hover);
   transform: translateY(calc(var(--card-y, 0px) - 8px)) rotate(0deg) scale(1.04);
   z-index: 15 !important;
@@ -601,7 +600,6 @@ body::before {
 
 .project-card.is-active {
   background: var(--text-main);
-  border-color: var(--text-main);
   color: var(--bg);
   box-shadow: var(--card-shadow-hover);
   transform: translateY(calc(var(--card-y, 0px) - 10px)) rotate(0deg) scale(1.04);
@@ -621,7 +619,7 @@ body::before {
   padding: 20px 22px;
   border-radius: 20px;
   background: var(--surface);
-  border: 1px solid var(--border-strong);
+  border: none;
   box-shadow: var(--card-shadow-hover);
   animation: detailRevealRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -838,9 +836,9 @@ body::before {
 
 .skill-pill {
   font-size: 12.5px;
-  color: var(--text-soft);
+  color: var(--text-main);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: none;
   padding: 3px 9px;
   border-radius: 6px;
   box-shadow: 0 1px 2px rgba(44, 38, 30, 0.02);
