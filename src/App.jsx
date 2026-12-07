@@ -10,6 +10,8 @@ import {
   LogoMark
 } from './components/Icons';
 import { AboutSection } from './components/AboutSection';
+import { BooksSection } from './components/BooksSection';
+import { MoviesSection } from './components/MoviesSection';
 
 const formatISTTime = () =>
   new Intl.DateTimeFormat('en-GB', {
@@ -135,16 +137,17 @@ export function App() {
     setSelectedProjectId((prev) => (prev === id ? null : id));
   };
 
-  const openAbout = () => {
+  const openSubpage = (targetView) => {
     if (heroNameRef.current) {
       nameOriginRectRef.current = heroNameRef.current.getBoundingClientRect();
     }
-    setView('about');
+    setView(targetView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useLayoutEffect(() => {
-    const el = view === 'about' ? topBarNameRef.current : heroNameRef.current;
+    const isSub = view !== 'home';
+    const el = isSub ? topBarNameRef.current : heroNameRef.current;
     const originRect = nameOriginRectRef.current;
     nameOriginRectRef.current = null;
 
@@ -152,14 +155,12 @@ export function App() {
 
     const targetRect = el.getBoundingClientRect();
     const dx = originRect.left - targetRect.left;
-    const dy =
-      view === 'about'
-        ? Math.max(48, originRect.top - targetRect.top)
-        : Math.min(-48, originRect.top - targetRect.top);
-    const startScale =
-      view === 'about'
-        ? Math.min(1.85, Math.max(1.25, (originRect.height * 0.45) / Math.max(1, targetRect.height)))
-        : Math.max(0.32, Math.min(0.62, originRect.height / Math.max(1, targetRect.height * 0.55)));
+    const dy = isSub
+      ? Math.max(48, originRect.top - targetRect.top)
+      : Math.min(-48, originRect.top - targetRect.top);
+    const startScale = isSub
+      ? Math.min(1.85, Math.max(1.25, (originRect.height * 0.45) / Math.max(1, targetRect.height)))
+      : Math.max(0.32, Math.min(0.62, originRect.height / Math.max(1, targetRect.height * 0.55)));
 
     el.style.transition = 'none';
     el.style.transformOrigin = 'top left';
@@ -188,12 +189,12 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isAbout = view === 'about';
+  const isSubpage = view !== 'home';
 
   return (
     <div id="top" className="page-shell">
-      {/* Top Bar: Logo Left (+ single-line name on About), Social Icons Right */}
-      <header className={`top-bar ${isAbout ? 'is-about' : ''}`}>
+      {/* Top Bar: Logo Left (+ single-line name on subpages), Social Icons Right */}
+      <header className={`top-bar ${isSubpage ? 'is-about' : ''}`}>
         <div className="top-bar-left">
           <a
             href="Home"
@@ -205,7 +206,7 @@ export function App() {
             <LogoMark size={55} />
           </a>
 
-          {isAbout && (
+          {isSubpage && (
             <span ref={topBarNameRef} className="top-bar-name">Altamash Saifi</span>
           )}
         </div>
@@ -276,8 +277,12 @@ export function App() {
       </header>
 
       <main className="layout">
-        {isAbout ? (
+        {view === 'about' ? (
           <AboutSection />
+        ) : view === 'books' ? (
+          <BooksSection />
+        ) : view === 'movies' ? (
+          <MoviesSection />
         ) : (
           <div className="home-view">
             {/* Hero / Intro */}
@@ -286,7 +291,7 @@ export function App() {
                 <h1 ref={heroNameRef} className="name">
                   <button
                     type="button"
-                    onClick={openAbout}
+                    onClick={() => openSubpage('about')}
                     className="name-btn"
                   >
                     Altamash Saifi
@@ -298,7 +303,23 @@ export function App() {
               {/* Single Short Paragraph in Curto Serif Italic */}
               <div className="bio-editorial">
                 <p>
-                  Software developer crafting full-stack web platforms, desktop utilities, Chrome extensions, and AI-powered tools. Drawn to low-latency systems, clean architectures, and tactile interfaces that feel effortless to use.
+                  CS undergrad building products, tools, and random experiments with a focus on low-latency performance and minimal design&mdash;when I&apos;m not shipping code, I&apos;m usually logging{' '}
+                  <button
+                    type="button"
+                    onClick={() => openSubpage('books')}
+                    className="inline-page-trigger"
+                  >
+                    books
+                  </button>{' '}
+                  or{' '}
+                  <button
+                    type="button"
+                    onClick={() => openSubpage('movies')}
+                    className="inline-page-trigger"
+                  >
+                    movies
+                  </button>
+                  .
                 </p>
               </div>
             </section>
