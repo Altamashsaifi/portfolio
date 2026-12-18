@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/stone",
+      "destination": "/stone/index.html"
+    },
+    {
+      "source": "/stone/",
+      "destination": "/stone/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

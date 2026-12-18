@@ -147,8 +147,13 @@ export function App() {
   useEffect(() => {
     document.title =
       view === 'stone'
-        ? 'Stone — Altamash Saifi'
+        ? 'Stone'
         : 'Altamash Saifi — Software Developer';
+    if (view === 'stone') {
+      document
+        .querySelectorAll('meta[property^="og:image"], meta[name^="twitter:image"]')
+        .forEach((node) => node.remove());
+    }
   }, [view]);
 
   useEffect(() => {
