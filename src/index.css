@@ -581,6 +581,36 @@ body::before {
   transform: translateY(-1px);
 }
 
+/* Stone Page View */
+.stone-page {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-bottom: 44px;
+  animation: pageFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.stone-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stone-paragraph {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--text-soft);
+}
+
+.stone-signature {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
 /* Clean, Pure Minimal Social Icons Row */
 .social-icons-row {
   display: flex;

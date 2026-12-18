@@ -12,6 +12,18 @@ import {
 import { AboutSection } from './components/AboutSection';
 import { BooksSection } from './components/BooksSection';
 import { MoviesSection } from './components/MoviesSection';
+import { StoneSection } from './components/StoneSection';
+
+const getViewFromLocation = () => {
+  if (typeof window === 'undefined') return 'home';
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const hash = window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '').toLowerCase();
+  if (path === '/stone' || hash === 'stone') return 'stone';
+  if (path === '/about' || hash === 'about') return 'about';
+  if (path === '/books' || hash === 'books') return 'books';
+  if (path === '/movies' || hash === 'movies') return 'movies';
+  return 'home';
+};
 
 const formatISTTime = () =>
   new Intl.DateTimeFormat('en-GB', {
@@ -94,7 +106,7 @@ const SKILL_CATEGORIES = [
 
 export function App() {
   const email = "altutamish786@gmail.com";
-  const [view, setView] = useState('home');
+  const [view, setView] = useState(getViewFromLocation);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [isSocialOpen, setIsSocialOpen] = useState(false);
   const [istTime, setIstTime] = useState(formatISTTime);
@@ -119,6 +131,25 @@ export function App() {
     }, 15000);
     return () => clearInterval(intervalId);
   }, []);
+
+  useEffect(() => {
+    const syncViewFromLocation = () => {
+      setView(getViewFromLocation());
+    };
+    window.addEventListener('popstate', syncViewFromLocation);
+    window.addEventListener('hashchange', syncViewFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncViewFromLocation);
+      window.removeEventListener('hashchange', syncViewFromLocation);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title =
+      view === 'stone'
+        ? 'Stone — Altamash Saifi'
+        : 'Altamash Saifi — Software Developer';
+  }, [view]);
 
   useEffect(() => {
     if (!isSocialOpen) return;
@@ -180,6 +211,9 @@ export function App() {
 
   const handleLogoClick = (e) => {
     e.preventDefault();
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.pushState(null, '', '/');
+    }
     if (view !== 'home') {
       if (topBarNameRef.current) {
         nameOriginRectRef.current = topBarNameRef.current.getBoundingClientRect();
@@ -283,6 +317,8 @@ export function App() {
           <BooksSection />
         ) : view === 'movies' ? (
           <MoviesSection />
+        ) : view === 'stone' ? (
+          <StoneSection />
         ) : (
           <div className="home-view">
             {/* Hero / Intro */}
@@ -444,8 +480,8 @@ export function App() {
       </main>
 
       {/* Connect / Footer */}
-      <footer className={`footer-shell ${view === 'books' || view === 'movies' ? 'is-compact' : ''}`}>
-        {view !== 'books' && view !== 'movies' && (
+      <footer className={`footer-shell ${view === 'books' || view === 'movies' || view === 'stone' ? 'is-compact' : ''}`}>
+        {view !== 'books' && view !== 'movies' && view !== 'stone' && (
           <div className="footer-section">
             <div className="footer-inner">
               <p className="footer-lead">Let&apos;s connect</p>
